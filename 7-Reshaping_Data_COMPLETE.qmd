@@ -27,7 +27,7 @@ Loblolly <- Loblolly
 
 seeds <- c("301", "303", "305", "307", "309")
 
-pines_long <- Loblolly %>% filter(Seed  %in% seeds)
+pines_long <- Loblolly |> filter(Seed  %in% seeds)
 
 pines_long
 ```
@@ -92,9 +92,9 @@ We want to create the "McD_chem.png" plot in your files tab. Open the image and 
 Use pivot_longer() to pivot the McDonald data long.
 
 ```{r}
-mcdonald %>% 
-  select(-Date) %>%
-  pivot_longer(cols = c(Mg_ppb:Fe_ppb)) %>%
+mcdonald |> 
+  select(-Date) |>
+  pivot_longer(cols = c(Mg_ppb:Fe_ppb)) |>
   ggplot(aes(x = Dist, y = value, color = Reach))+
   geom_point()+
   theme_classic()+
