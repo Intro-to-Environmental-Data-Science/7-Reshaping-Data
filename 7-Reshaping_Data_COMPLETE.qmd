@@ -92,14 +92,10 @@ We want to create the "McD_chem.png" plot in your files tab. Open the image and 
 Use pivot_longer() to pivot the McDonald data long.
 
 ```{r}
-mcdonald |> 
+mcdonald_long <- mcdonald |> 
   select(-Date) |>
-  pivot_longer(cols = c(Mg_ppb:Fe_ppb)) |>
-  ggplot(aes(x = Dist, y = value, color = Reach))+
-  geom_point()+
-  theme_classic()+
-  labs(x = "Distance (m)", y = "Concentration (ppb)")+
-  facet_wrap(~name, scales = "free_y", nrow = 2)
+  pivot_longer(cols = c(Mg_ppb:Fe_ppb))
+  
 ```
 
 In the chunk below, reproduce the McD_chem.png plot as accurately as possible.
