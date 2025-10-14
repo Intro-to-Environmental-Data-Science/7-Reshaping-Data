@@ -13,7 +13,7 @@ knitr::opts_chunk$set(echo = TRUE)
 Load the tidyverse library.
 
 ```{r}
-library(tidyverse)
+
 ```
 
 Run the two lines below.
@@ -23,12 +23,7 @@ Create a dataset called "pines_long" and filter it to just the seeds in the seed
 Output pines_long below the chunk. Is this a good way to look at a table of these data?
 
 ```{r}
-Loblolly <- Loblolly
 
-seeds <- c("301", "303", "305", "307", "309")
-
-pines_long <- Loblolly %>% 
-  filter(Seed %in% seeds)
 
 ```
 
@@ -68,8 +63,7 @@ Output pines_wide at the end of the chunk. Is this a better way to look at the t
 
 ```{r}
 
-pines_wide <- pines_long %>%
-  pivot_wider(names_from = Seed, values_from = height)
+
 ```
 
 
@@ -79,23 +73,12 @@ How would you do this with pines_long?
 
 ```{r}
 
-pines_wide %>% 
-  mutate(T301_303 = `301` - `303`)
-
-
-new_Stuff <- data.frame(height = T301_303, 
-                        age = c(3, seq(5, 25, 5)), 
-                        Seed = "T301_303")
-pines_long %>% 
-  rbind(new_Stuff)
-
-T301_303 <- pines_long$height[pines_long$Seed == 301] - pines_long$height[pines_long$Seed == 303]
 ```
 
 Read the data file McDonald data example csv.
 
 ```{r}
-McD <- read_csv("McDonald_Data_Example.csv")
+
 
 ```
 
